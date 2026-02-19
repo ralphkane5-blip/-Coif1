@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O'BARBER · Riviera Palmeraie · Boutique & Coiffure</title>
+  <!-- Font Awesome 6 -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts : Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+    html { scroll-behavior: smooth; overflow-x: hidden; }
+    body {
+      background: #f8f4ed;
+      color: #1e1e1e;
+    }
+
+    /* ===== ANIMATIONS ===== */
+    @keyframes fadeUp { 0% { opacity: 0; transform: translateY(30px); } 100% { opacity: 1; transform: translateY(0); } }
+    @keyframes slideInLeft { 0% { opacity: 0; transform: translateX(-50px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes slideInRight { 0% { opacity: 0; transform: translateX(50px); } 100% { opacity: 1; transform: translateX(0); } }
+    @keyframes pulseGlow { 0% { box-shadow: 0 0 0 0 rgba(193, 154, 107, 0.7); } 70% { box-shadow: 0 0 0 15px rgba(193, 154, 107, 0); } 100% { box-shadow: 0 0 0 0 rgba(193, 154, 107, 0); } }
+
+    /* ===== HEADER ===== */
+    header {
+      background: #1e1e1e;
+      color: white;
+      padding: 0.8rem 5%;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.4);
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+    .logo span { color: #c19a6b; display: block; font-size: 1rem; font-weight: 400; letter-spacing: 1px; }
+    .nav-links { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .nav-links a { color: #eee; text-decoration: none; font-weight: 500; transition: 0.3s; position: relative; }
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      width: 0%; height: 2px;
+      background: #c19a6b;
+      bottom: -5px; left: 0;
+      transition: 0.3s;
+    }
+    .nav-links a:hover { color: #c19a6b; }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* ===== WHATSAPP FLOTTANT ===== */
+    .whatsapp-float {
+      position: fixed; bottom: 25px; right: 25px;
+      background: #25D366; color: white;
+      width: 65px; height: 65px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.2rem;
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.5);
+      z-index: 999;
+      transition: 0.3s;
+      animation: pulseGlow 2s infinite;
+      text-decoration: none;
+    }
+    .whatsapp-float:hover { background: #20b859; transform: scale(1.1) rotate(5deg); animation: none; }
+
+    /* ===== HERO AVEC INFOS SALON ===== */
+    .hero {
+      background: linear-gradient(115deg, #2b2b2b 0%, #1f1f1f 100%);
+      color: white;
+      padding: 3rem 5%;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "★";
+      font-size: 25vw;
+      position: absolute;
+      opacity: 0.03;
+      bottom: -5vw; right: -2vw;
+      transform: rotate(20deg);
+      pointer-events: none;
+    }
+    .hero-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      align-items: center;
+      justify-content: space-between;
+      max-width: 1300px;
+      margin: 0 auto;
+    }
+    .hero-info {
+      flex: 1 1 300px;
+      animation: slideInLeft 1s;
+    }
+    .hero-info h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+    .hero-info h1 span { color: #c19a6b; border-bottom: 3px solid #c19a6b; }
+    .hero-rating {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      margin: 1.5rem 0;
+      background: rgba(255,255,255,0.1);
+      padding: 0.8rem 1.5rem;
+      border-radius: 60px;
+      width: fit-content;
+    }
+    .hero-rating i { color: #ffb83b; }
+    .hero-rating .stars { font-size: 1.4rem; letter-spacing: 3px; }
+    .hero-rating strong { font-size: 1.8rem; margin-right: 0.3rem; }
+    .hero-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin: 2rem 0;
+      font-size: 1.1rem;
+    }
+    .hero-details div { display: flex; align-items: center; gap: 1rem; }
+    .hero-details i { width: 35px; color: #c19a6b; font-size: 1.4rem; }
+    .hero-badge {
+      background: #c19a6b;
+      color: #1e1e1e;
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1rem;
+      display: inline-block;
+      margin-right: 1rem;
+    }
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+    .hero-stats p { background: #2e2e2e; padding: 0.5rem 1.2rem; border-radius: 40px; font-size: 0.95rem; }
+    .hero-map {
+      flex: 0 1 350px;
+      background: #2e2e2e;
+      border-radius: 30px;
+      padding: 1.5rem;
+      text-align: center;
+      animation: slideInRight 1s;
+    }
+    .hero-map iframe {
+      width: 100%;
+      height: 200px;
+      border-radius: 20px;
+      border: none;
+      filter: grayscale(0.5) brightness(0.9);
+    }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 5rem 5%; }
+    .section-title {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      position: relative;
+    }
+    .section-title::after {
+      content: '';
+      width: 120px; height: 4px;
+      background: #c19a6b;
+      position: absolute;
+      bottom: -10px; left: 50%;
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+
+    /* ===== SERVICES (coiffure) ===== */
+    .services-grid {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+    .service-card {
+      background: white;
+      border-radius: 30px;
+      padding: 2.5rem 1.5rem;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      flex: 1 1 250px;
+      max-width: 300px;
+      text-align: center;
+      transition: 0.4s;
+      border-bottom: 4px solid transparent;
+      opacity: 0;
+      transform: translateY(30px);
+      animation: fadeUp 0.8s forwards;
+    }
+    .service-card:nth-child(2) { animation-delay: 0.2s; }
+    .service-card:nth-child(3) { animation-delay: 0.4s; }
+    .service-card:hover {
+      transform: translateY(-15px);
+      border-bottom: 4px solid #c19a6b;
+      box-shadow: 0 25px 40px rgba(193,154,107,0.2);
+    }
+    .service-card i { font-size: 3rem; color: #c19a6b; margin-bottom: 1rem; }
+    .service-card .price {
+      font-size: 2rem; font-weight: 700; color: #2c2c2c;
+      background: #f0e5d9; display: inline-block;
+      padding: 0.5rem 1.5rem; border-radius: 50px; margin-top: 1rem;
+    }
+
+    /* ===== GALERIE ===== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+      gap: 1.8rem;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .gallery-item {
+      position: relative;
+      border-radius: 25px;
+      overflow: hidden;
+      aspect-ratio: 4/3;
+      opacity: 0;
+      transform: translateX(-30px);
+      transition: opacity 0.8s, transform 0.8s, box-shadow 0.3s;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+    }
+    .gallery-item:nth-child(even) { transform: translateX(30px); }
+    .gallery-item.visible { opacity: 1; transform: translateX(0); }
+    .gallery-item:hover { box-shadow: 0 25px 40px rgba(193,154,107,0.5); transform: scale(1.02) translateX(0) !important; }
+    .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: 0.6s; }
+    .gallery-item:hover img { transform: scale(1.1); }
+    .gallery-overlay {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(to top, #000000cc, transparent);
+      color: white; padding: 1.5rem 1rem 1rem;
+      transform: translateY(100%);
+      transition: 0.4s;
+    }
+    .gallery-item:hover .gallery-overlay { transform: translateY(0); }
+    .gallery-overlay span { background: #c19a6b; padding: 0.2rem 1rem; border-radius: 40px; color: #1e1e1e; font-weight: 600; }
+
+    /* ===== BOUTIQUE APPAREILS (avec animations) ===== */
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .product-card {
+      background: white;
+      border-radius: 25px;
+      overflow: hidden;
+      box-shadow: 0 15px 30px rgba(0,0,0,0.05);
+      transition: 0.4s;
+      opacity: 0;
+      transform: scale(0.9);
+      animation: fadeUp 0.6s forwards;
+      border: 1px solid #f0e0d0;
+    }
+    .product-card:nth-child(odd) { animation-delay: 0.1s; }
+    .product-card:nth-child(even) { animation-delay: 0.2s; }
+    .product-card:hover {
+      transform: translateY(-12px) scale(1.02);
+      box-shadow: 0 30px 45px rgba(193,154,107,0.25);
+    }
+    .product-img {
+      width: 100%; height: 200px;
+      background: #f5ede3;
+      display: flex; align-items: center; justify-content: center;
+      overflow: hidden;
+    }
+    .product-img img { width: 100%; height: 100%; object-fit: cover; transition: 0.5s; }
+    .product-card:hover .product-img img { transform: scale(1.08); }
+    .product-info { padding: 1.5rem; text-align: center; }
+    .product-info h3 { font-size: 1.4rem; margin-bottom: 0.5rem; }
+    .product-price {
+      font-size: 1.8rem; font-weight: 700; color: #1e1e1e;
+      background: #f0e5d9; display: inline-block;
+      padding: 0.3rem 1.5rem; border-radius: 60px;
+    }
+    .product-price small { font-size: 1rem; font-weight: 400; }
+
+    /* ===== ADMIN PANEL (caché par défaut) ===== */
+    #adminPanel {
+      background: #fff;
+      border-radius: 40px;
+      padding: 2rem;
+      margin: 3rem auto 1rem;
+      max-width: 1200px;
+      border: 3px solid #c19a6b;
+      box-shadow: 0 25px 40px rgba(0,0,0,0.1);
+      display: none; /* caché tant que code non saisi */
+    }
+    .admin-title { color: #1e1e1e; margin-bottom: 2rem; display: flex; align-items: center; gap: 1rem; }
+    .admin-title i { color: #c19a6b; font-size: 2rem; }
+    .admin-form { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; background: #faf4ed; padding: 2rem; border-radius: 40px; }
+    .admin-form input, .admin-form button { padding: 1rem; border-radius: 60px; border: 1px solid #ddd; font-size: 1rem; }
+    .admin-form input { flex: 1 1 200px; }
+    .admin-form button { background: #c19a6b; color: #1e1e1e; font-weight: 600; border: none; cursor: pointer; transition: 0.3s; }
+    .admin-form button:hover { background: #b08756; transform: scale(1.02); }
+    .admin-products { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; }
+    .admin-product-card { background: #f8f0e8; border-radius: 20px; padding: 1rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .admin-product-card img { width: 100%; height: 120px; object-fit: cover; border-radius: 15px; }
+    .admin-product-card button { background: #e74c3c; color: white; border: none; padding: 0.4rem; border-radius: 40px; cursor: pointer; }
+    .code-hint { position: fixed; bottom: 100px; right: 25px; background: #333; color: #eee; padding: 0.6rem 1rem; border-radius: 60px; font-size: 0.9rem; z-index: 998; cursor: pointer; opacity: 0.8; }
+    .code-hint:hover { opacity: 1; }
+
+    /* ===== CONTACT ===== */
+    .contact-container {
+      display: flex; flex-wrap: wrap; gap: 3rem;
+      background: white; border-radius: 40px; padding: 3rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+    }
+    .contact-info { flex: 1 1 300px; }
+    .contact-info h3 { font-size: 1.8rem; margin-bottom: 1.5rem; }
+    .contact-detail { display: flex; align-items: center; gap: 1rem; margin: 1.5rem 0; font-size: 1.2rem; }
+    .contact-detail i { width: 50px; height: 50px; background: #f0e5d9; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #c19a6b; }
+    .whatsapp-large {
+      background: #25D366; color: white; padding: 1rem 2rem; border-radius: 60px;
+      display: inline-flex; align-items: center; gap: 1rem; font-size: 1.4rem;
+      text-decoration: none; transition: 0.3s; margin-top: 2rem;
+    }
+    .whatsapp-large:hover { background: #20b859; transform: scale(1.05) translateY(-5px); }
+    .contact-form { flex: 2 1 400px; }
+    .contact-form input, .contact-form textarea { width: 100%; padding: 1rem; margin: 0.8rem 0; border: 1px solid #ddd; border-radius: 20px; }
+    .contact-form button { background: #c19a6b; color: #1e1e1e; border: none; padding: 1rem 2.5rem; border-radius: 60px; font-size: 1.2rem; cursor: pointer; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: #1e1e1e; color: #aaa; text-align: center; padding: 2rem;
+    }
+    footer a { color: #c19a6b; text-decoration: none; }
+    .admin-link { color: #5f5f5f; cursor: pointer; text-decoration: underline dotted; }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 768px) {
+      header { flex-direction: column; gap: 0.5rem; }
+      .nav-links { gap: 1rem; }
+      .hero-container { flex-direction: column; }
+      .code-hint { bottom: 90px; }
+    }
+    .fade-on-scroll { opacity: 0; transform: translateY(30px); transition: 0.9s; }
+    .fade-on-scroll.visible { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">O'BARBER <span>Riviera Palmeraie</span></div>
+  <nav class="nav-links">
+    <a href="#accueil">Accueil</a>
+    <a href="#services">Coiffure</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#boutique">Boutique</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- WHATSAPP FLOTTANT -->
+<a href="https://wa.me/2250707021151?text=Bonjour%20O'BARBER%20Riviera%20Palmeraie%20!" target="_blank" class="whatsapp-float"><i class="fab fa-whatsapp"></i></a>
+
+<!-- HERO avec toutes les infos des captures -->
+<section id="accueil" class="hero">
+  <div class="hero-container">
+    <div class="hero-info">
+      <h1>O'BARBER <span>Riviera Palmeraie</span></h1>
+      <div class="hero-rating">
+        <span class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></span>
+        <span><strong>4,4</strong> ★★★★★ (33 avis)</span>
+      </div>
+      <div class="hero-details">
+        <div><i class="fas fa-map-pin"></i> 928Q+PCH, Abidjan, Riviera Palmeraie</div>
+        <div><i class="fas fa-phone-alt"></i> 07 07 02 11 51</div>
+        <div><i class="fas fa-clock"></i> <span class="hero-badge">Ouvert</span> Ferme à 21:00 · Mar-Sam 9h-21h, Dim 15h-19h</div>
+      </div>
+      <div class="hero-stats">
+        <p><i class="fas fa-user-clock"></i> Durée moyenne : 25 min à 3h</p>
+        <p><i class="fas fa-chart-line"></i> Généralement peu fréquenté (09h-12h)</p>
+      </div>
+    </div>
+    <div class="hero-map">
+      <h4>📍 Accès rapide</h4>
+      <!-- iframe Google Maps (placeholder avec coordonnées approximatives) -->
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3971.987312345678!2d-4.016789!3d5.345678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNcKwMjAnNDQuMyJOIDTCsDAxJzAwLjQiVw!5e0!3m2!1sfr!2sci!4v1700000000000" allowfullscreen="" loading="lazy"></iframe>
+      <p style="margin-top: 0.8rem; color: #ccc;"><i class="fas fa-motorcycle"></i> Itinéraire · Appeler · Enregistrer</p>
+    </div>
+  </div>
+</section>
+
+<!-- PRESTATIONS COIFFURE (services) -->
+<section id="services" class="fade-on-scroll">
+  <h2 class="section-title">✂️ Services de coiffure</h2>
+  <div class="services-grid">
+    <div class="service-card"><i class="fas fa-male"></i><h3>Homme</h3><p>Coupe + barbe + soin</p><div class="price">5 000 <small>FCFA</small></div></div>
+    <div class="service-card"><i class="fas fa-child"></i><h3>Garçon</h3><p>Coupe enfant · tendances</p><div class="price">3 500 <small>FCFA</small></div></div>
+    <div class="service-card"><i class="fas fa-female"></i><h3>Fille</h3><p>Coupe · tresses · chignons</p><div class="price">4 500 <small>FCFA</small></div></div>
+  </div>
+</section>
+
+<!-- GALERIE PHOTOS (slide-in) -->
+<section id="galerie" class="fade-on-scroll">
+  <h2 class="section-title">📸 Galerie</h2>
+  <div class="gallery-grid" id="galleryGrid">
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=400&h=300&fit=crop" alt="Coupe homme"><div class="gallery-overlay"><span>Homme</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1511895426328-dc8714191300?w=400&h=300&fit=crop" alt="Coupe garçon"><div class="gallery-overlay"><span>Garçon</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=400&h=300&fit=crop" alt="Coiffure fille"><div class="gallery-overlay"><span>Fille</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1560869713-7d0a29430803?w=400&h=300&fit=crop" alt="Barbier"><div class="gallery-overlay"><span>Barbier</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1534297600474-87b32aa0c8d3?w=400&h=300&fit=crop" alt="Tresses filles"><div class="gallery-overlay"><span>Tresses</span></div></div>
+    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1585747867586-8c5a6c8c7b8a?w=400&h=300&fit=crop" alt="Garçon style"><div class="gallery-overlay"><span>Junior</span></div></div>
+  </div>
+</section>
+
+<!-- BOUTIQUE APPAREILS (avec animations) -->
+<section id="boutique" class="fade-on-scroll">
+  <h2 class="section-title">🛍️ Boutique appareils</h2>
+  <div class="shop-grid" id="shopGrid"></div>
+  <p style="text-align:center; margin-top:2rem; color:#666;"><i class="fas fa-camera-retro"></i> Matériel professionnel & accessoires</p>
+</section>
+
+<!-- PANEL ADMIN (caché par défaut) -->
+<div id="adminPanel">
+  <div class="admin-title"><i class="fas fa-lock-open"></i> <h3>Espace Pro - Gérer les articles</h3></div>
+  <div class="admin-form">
+    <input type="text" id="prodName" placeholder="Nom de l'appareil" required>
+    <input type="number" id="prodPrice" placeholder="Prix FCFA" required>
+    <input type="file" id="prodImage" accept="image/*">
+    <button onclick="addProduct()"><i class="fas fa-plus-circle"></i> Ajouter</button>
+  </div>
+  <div id="adminProductList" class="admin-products"></div>
+  <p style="margin-top:1rem; font-size:0.9rem; color:#888;">Cliquez sur la corbeille pour supprimer.</p>
+</div>
+
+<!-- CONTACT -->
+<section id="contact" class="fade-on-scroll">
+  <h2 class="section-title">📞 Contact & WhatsApp</h2>
+  <div class="contact-container">
+    <div class="contact-info">
+      <h3>O'BARBER Riviera Palmeraie</h3>
+      <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> 928Q+PCH, Abidjan, Riviera Palmeraie</div>
+      <div class="contact-detail"><i class="fas fa-phone-alt"></i> 07 07 02 11 51</div>
+      <div class="contact-detail"><i class="fas fa-clock"></i> Mar-Sam 9h-21h · Dim 15h-19h</div>
+      <a href="https://wa.me/2250707021151?text=Bonjour%20je%20souhaite%20prendre%20rendez-vous%20" target="_blank" class="whatsapp-large"><i class="fab fa-whatsapp"></i> WhatsApp direct</a>
+    </div>
+    <div class="contact-form">
+      <h3>Ou écrivez-nous</h3>
+      <form id="contactForm">
+        <input type="text" placeholder="Votre nom" required>
+        <input type="tel" placeholder="Téléphone (WhatsApp)">
+        <textarea rows="4" placeholder="Votre message..."></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Envoyer</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2025 O'BARBER Riviera Palmeraie — <a href="#" class="admin-link" onclick="promptCode()">Espace Pro 🔒</a></p>
+  <p><i class="fas fa-cut"></i> Coiffure homme, garçon, fille · Boutique appareils · Prix FCFA</p>
+</footer>
+
+<!-- Hint discret pour le code -->
+<div class="code-hint" onclick="promptCode()">🔓 Admin (code 1234)</div>
+
+<script>
+  // Gestion des animations au scroll (galerie + sections)
+  document.addEventListener('DOMContentLoaded', function() {
+    const galleryItems = document.querySelectorAll('.gallery-item');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) entry.target.classList.add('visible');
+      });
+    }, { threshold: 0.3 });
+    galleryItems.forEach(item => observer.observe(item));
+
+    const fadeElements = document.querySelectorAll('.fade-on-scroll');
+    const fadeObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('visible'); });
+    }, { threshold: 0.2 });
+    fadeElements.forEach(el => fadeObserver.observe(el));
+
+    // Charger les produits depuis localStorage
+    loadProducts();
+
+    // Gestionnaire du formulaire de contact (simple)
+    document.getElementById('contactForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      alert('Merci ! Votre message a été envoyé (simulation).');
+      this.reset();
+    });
+  });
+
+  // ---------- BOUTIQUE & ADMIN ----------
+  let products = [];
+
+  // Initialiser quelques produits par défaut si localStorage vide
+  function initDefaultProducts() {
+    if (!localStorage.getItem('obarber_products')) {
+      products = [
+        { id: Date.now() + 1, name: 'Tondeuse Wahl', price: 25000, image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=200&h=200&fit=crop' },
+        { id: Date.now() + 2, name: 'Peigne chauffant', price: 8500, image: 'https://images.unsplash.com/photo-1511895426328-dc8714191300?w=200&h=200&fit=crop' },
+        { id: Date.now() + 3, name: 'Ciseaux pro', price: 12000, image: 'https://images.unsplash.com/photo-1522337660859-02fbefca4702?w=200&h=200&fit=crop' },
+        { id: Date.now() + 4, name: 'Sèche-cheveux', price: 18500, image: 'https://images.unsplash.com/photo-1527799820374-dcf8d9d4a388?w=200&h=200&fit=crop' },
+      ];
+      localStorage.setItem('obarber_products', JSON.stringify(products));
+    }
+  }
+
+  function loadProducts() {
+    initDefaultProducts();
+    const stored = localStorage.getItem('obarber_products');
+    if (stored) products = JSON.parse(stored);
+    displayShop();
+    if (document.getElementById('adminPanel').style.display === 'block') displayAdminProducts();
+  }
+
+  function displayShop() {
+    const shopGrid = document.getElementById('shopGrid');
+    shopGrid.innerHTML = '';
+    if (products.length === 0) shopGrid.innerHTML = '<p style="grid-column:1/-1; text-align:center;">Aucun appareil en boutique pour le moment.</p>';
+    products.forEach(prod => {
+      const card = document.createElement('div');
+      card.className = 'product-card';
+      card.innerHTML = `
+        <div class="product-img"><img src="${prod.image}" alt="${prod.name}" onerror="this.src='https://via.placeholder.com/200?text=Image'"></div>
+        <div class="product-info">
+          <h3>${prod.name}</h3>
+          <div class="product-price">${prod.price.toLocaleString()} <small>FCFA</small></div>
+        </div>
+      `;
+      shopGrid.appendChild(card);
+    });
+  }
+
+  // ADMIN : demande de code
+  function promptCode() {
+    let code = prompt('Code d\'accès propriétaire :');
+    if (code === '1234') {
+      document.getElementById('adminPanel').style.display = 'block';
+      displayAdminProducts();
+    } else if (code !== null) {
+      alert('Code incorrect');
+    }
+  }
+
+  function displayAdminProducts() {
+    const adminList = document.getElementById('adminProductList');
+    adminList.innerHTML = '';
+    products.forEach((prod, index) => {
+      const card = document.createElement('div');
+      card.className = 'admin-product-card';
+      card.innerHTML = `
+        <img src="${prod.image}" onerror="this.src='https://via.placeholder.com/200?text=Erreur'">
+        <strong>${prod.name}</strong>
+        <span>${prod.price.toLocaleString()} FCFA</span>
+        <button onclick="deleteProduct(${prod.id})"><i class="fas fa-trash"></i> Supprimer</button>
+      `;
+      adminList.appendChild(card);
+    });
+  }
+
+  function addProduct() {
+    const name = document.getElementById('prodName').value.trim();
+    const price = parseFloat(document.getElementById('prodPrice').value);
+    const fileInput = document.getElementById('prodImage');
+    if (!name || isNaN(price) || price <= 0) { alert('Remplissez correctement le nom et le prix'); return; }
+
+    if (fileInput.files && fileInput.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const newProd = {
+          id: Date.now(),
+          name: name,
+          price: price,
+          image: e.target.result
+        };
+        products.push(newProd);
+        localStorage.setItem('obarber_products', JSON.stringify(products));
+        displayShop();
+        displayAdminProducts();
+        document.getElementById('prodName').value = '';
+        document.getElementById('prodPrice').value = '';
+        fileInput.value = '';
+      };
+      reader.readAsDataURL(fileInput.files[0]);
+    } else {
+      // image par défaut
+      const newProd = {
+        id: Date.now(),
+        name: name,
+        price: price,
+        image: 'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=200&h=200&fit=crop'
+      };
+      products.push(newProd);
+      localStorage.setItem('obarber_products', JSON.stringify(products));
+      displayShop();
+      displayAdminProducts();
+      document.getElementById('prodName').value = '';
+      document.getElementById('prodPrice').value = '';
+    }
+  }
+
+  function deleteProduct(id) {
+    if (confirm('Supprimer cet article ?')) {
+      products = products.filter(p => p.id !== id);
+      localStorage.setItem('obarber_products', JSON.stringify(products));
+      displayShop();
+      displayAdminProducts();
+    }
+  }
+
+  // Exposer les fonctions globalement
+  window.promptCode = promptCode;
+  window.addProduct = addProduct;
+  window.deleteProduct = deleteProduct;
+</script>
+</body>
+</html>
